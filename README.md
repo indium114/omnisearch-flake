@@ -1,6 +1,6 @@
 # omnisearch-flake
 
-This is a Nix flake for [OmniSearch](https://git.bwaaa.monster/omnisearch/about), as the official one was removed from the repo.
+This is a Nix flake for [OmniSearch](https://git.bwaaa.space/omnisearch/about), as the official one was removed from the repo.
 
 ## setup
 
@@ -15,7 +15,12 @@ Add the following to your `flake.nix` to get started:
     };
   };
 
-  outputs = { self, nixpkgs, omnisearch, ... }: {
+  outputs = {
+    self,
+    nixpkgs,
+    omnisearch,
+    ...
+  }: {
     nixosConfigurations.mySystem = nixpkgs.lib.nixosSystem {
       modules = [
         omnisearch.nixosModules.default
